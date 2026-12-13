@@ -1,41 +1,44 @@
 #!/usr/bin/env python3
-"""Taste of Home: one line, one trick.
+"""One line about home cooking: the dish, the trick, the denial.
 
-Mouth-watering first, humour second, a doable trick third:
-kerisik toasted until it smells like burnt coconut candy is a
-real rendang move anyone can copy, and the salt-checking
-spoonfuls are the part every home cook recognises.
+The entry is a single sentence, so the program is deliberately
+small: assemble the sentence from its three beats, sanity-check
+it, and print it. Nothing is read from disk or the network.
 """
 
-DISH = "Mum's beef rendang: "
-TRICK = (
-    "toast the kerisik till it smells like burnt coconut candy, "
-    "stir it in off the heat till the sauce turns dark and glossy, "
-    "then deny the three spoonfuls you ate 'checking the salt.'"
+# Beat one names the dish; beat two is the copyable move (kerisik
+# toasted dark, folded in off the heat); beat three is the joke
+# every home cook recognises from their own kitchen.
+OPENING = "Mum's beef rendang: toast the kerisik till it smells "
+MIDDLE = "like burnt coconut candy, stir it in off the heat till "
+ENDING = (
+    "the sauce turns dark and glossy, then deny the three "
+    "spoonfuls you ate 'checking the salt.'"
 )
 
-
-def compose() -> str:
-    return DISH + TRICK
+MAX_CHARS = 200
 
 
-CHARACTER_BUDGET = 200
+def build_line() -> str:
+    """Join the three beats into the finished sentence."""
+    return OPENING + MIDDLE + ENDING
 
 
-def enforce_brief(candidate: str) -> str:
-    """One line, no outer padding, inside a safe character budget."""
-    if candidate.strip() != candidate or not candidate:
-        raise ValueError("output needs real text and no outer padding")
-    if any(mark in candidate for mark in ("\n", "\r")):
-        raise ValueError("output must stay on a single line")
-    if len(candidate) > CHARACTER_BUDGET:
-        raise ValueError("output exceeds the character budget")
-    return candidate
+def check_line(line: str) -> str:
+    """Guard: real text, no outer padding, one line, in budget."""
+    if not line or line != line.strip():
+        raise ValueError("line must not be empty or padded")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must stay on a single line")
+    if len(line) > MAX_CHARS:
+        raise ValueError("line exceeds the character budget")
+    return line
 
 
-def main() -> None:
-    print(enforce_brief(compose()))
+def run() -> int:
+    print(check_line(build_line()))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(run())
